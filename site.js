@@ -23,7 +23,7 @@ if (resourceForm) {
   event.preventDefault();
   name.setCustomValidity(name.value.trim() ? '' : 'Enter your full name.');
   if (!resourceForm.reportValidity()) return;
-  link.href = 'resources/emotionwire-subconscious-code.pptx';
+  link.href = 'resources/emotionwire-subconscious-code.pdf';
   result.hidden = false;
   link.click();
   resourceForm.reset();
