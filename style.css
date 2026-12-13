@@ -72,3 +72,5 @@ body{background:linear-gradient(#fdfdfe 0,#f4f7fb 25%,#f8f9fb 67%,#fff 100%)}
 .friction>.door-photo img{display:block;width:100%;height:auto;aspect-ratio:1250 / 833;object-fit:contain;mask-image:none;-webkit-mask-image:none;border-radius:4px}
 .friction>.door-photo figcaption{width:100%;margin:0}
 @media(max-width:760px){.friction{grid-template-areas:"doorIntro" "doorPhoto" "doorMethod";row-gap:19px}}
+
+.lab-method-link{color:inherit;text-decoration:underline;text-underline-offset:.15em}.lab-method-link:hover{color:#f0c399}
