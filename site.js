@@ -4,12 +4,15 @@ const cases = {
  champion: ['Lever: confidence','“Can I defend this choice internally?”','Give your champion a one-page case for change: what improves, what it takes, what could go wrong and how you’ll manage it.']
 };
 const buttons = Array.from(document.querySelectorAll('[data-step]'));
+const buyerStages = Array.from(document.querySelectorAll('.buyer-journey [data-stage]'));
 const fields = ['lever','scenario','suggestion'].map(id => document.getElementById(id));
 buttons.forEach(btn => btn.addEventListener('click', () => {
  buttons.forEach(b => b.setAttribute('aria-pressed', String(b===btn)));
  cases[btn.dataset.step].forEach((value,i) => { fields[i].textContent = value; });
- const graphic = document.querySelector('.signal');
- graphic.dataset.step = btn.dataset.step;
+ buyerStages.forEach(stage => {
+  if (stage.dataset.stage === btn.dataset.step) stage.setAttribute('aria-current', 'step');
+  else stage.removeAttribute('aria-current');
+ });
 }));
 
 const resourceForm = document.getElementById('resource-form');
