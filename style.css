@@ -103,3 +103,18 @@ body{background:linear-gradient(#fdfdfe 0,#f4f7fb 25%,#f8f9fb 67%,#fff 100%)}
  .buyer-move {grid-template-columns:clamp(54px,16vw,89px) minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.buyer-move {transition:none}}
+
+/* Keep navigation within reach without covering jump-link targets. */
+html{scroll-padding-block-start:76px}
+.top{position:sticky;inset-block-start:0;z-index:20;box-shadow:0 4px 14px rgba(10,32,65,.15)}
+.top nav a[aria-current="page"]{color:#f1c396}
+.top a:focus-visible{outline:2px solid #f1c396;outline-offset:3px}
+.skip:focus,.skip:focus-visible{position:fixed;z-index:30}
+@media(max-width:760px){
+ html{scroll-padding-block-start:108px}
+ .top{height:auto;min-height:100px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding-block:9px 5px}
+ .top>.brand-logo{grid-column:1;grid-row:1}
+ .top>.nav-cta{grid-column:2;grid-row:1;justify-self:end}
+ .top nav{grid-column:1/-1;grid-row:2;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;column-gap:.65rem;row-gap:0;font-size:clamp(.73rem,3.3vw,.88rem);border-top:1px solid #47719f}
+ .top nav a{display:flex;align-items:center;min-height:35px}
+}
